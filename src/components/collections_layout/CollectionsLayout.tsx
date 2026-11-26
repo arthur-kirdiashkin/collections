@@ -1,19 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import "./collections_layout.css";
 import { LIMIT } from "../../constants/constants";
-import axios from "axios";
-import { getCollections, getSpecializations } from "../../api/requests";
 import { useSearchParams } from "react-router-dom";
 import Spinner from "../spinner/Spinner";
 import CollectionsList from "../collections_list/CollectionsList";
 import filter from "../../assets/filter.png";
-import type {
-  Collection,
-  CollectionFilters,
-  Specialization,
-} from "../../types/collections.types";
+import type { CollectionFilters } from "../../types/collections.types";
 import Sidebar from "../sidebar/Sidebar";
 import CollectionPagination from "../collection_pagination/CollectionPagination";
+import { useGetCollectionsQuery } from "../../store/collectionsApi";
+import { useGetSpecializationsQuery } from "../../store/mainApi";
 
 export default function CollectionsLayout() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -35,13 +31,24 @@ export default function CollectionsLayout() {
     return page > 0 ? page : 1;
   }, [searchParams]);
 
-  const [collections, setCollections] = useState<Collection[]>([]);
-  const [totalPages, setTotalPages] = useState<number>(0);
-  const [loading, setLoading] = useState(true);
-  const [specializations, setSpecializations] = useState<Specialization[]>([]);
   const [openFilter, setOpenFilter] = useState(false);
-  const [error, setError] = useState("");
-  const controllerRef = useRef<AbortController>(null);
+
+  const {
+    data: collectionsData,
+    isFetching,
+    isError,
+    refetch,
+  } = useGetCollectionsQuery({
+    page: currentPage,
+    limit: LIMIT,
+    filters: filters,
+  });
+
+  const { data: specializations } = useGetSpecializationsQuery();
+
+  const collections = collectionsData?.data || [];
+
+  const totalPages = Math.ceil((collectionsData?.total || 0) / LIMIT);
 
   const updateFilter = (newParams: CollectionFilters) => {
     setSearchParams((prev) => {
@@ -57,7 +64,7 @@ export default function CollectionsLayout() {
         if (isEmpty) {
           params.delete(key);
         } else {
-          params.set(key, value);
+          params.set(key, String(value));
         }
       });
 
@@ -79,64 +86,6 @@ export default function CollectionsLayout() {
     });
   };
 
-  const fetchCollections = async () => {
-    if (controllerRef.current) {
-      controllerRef.current.abort();
-    }
-
-    const controller = new AbortController();
-
-    controllerRef.current = controller;
-
-    setError("");
-
-    setLoading(true);
-    try {
-      const { data, total } = await getCollections({
-        page: currentPage,
-        limit: LIMIT,
-        filters,
-        signal: controller.signal,
-      });
-
-      setTotalPages(Math.ceil((total || 0) / LIMIT));
-
-      setCollections(data || []);
-    } catch (error) {
-      if (axios.isCancel(error)) {
-        console.log("Запрос отменен");
-        return;
-      }
-      console.error("Ошибка при загрузке вопросов:", error);
-      setError("Не удалось загрузить вопросы");
-
-      setCollections([]);
-      setTotalPages(0);
-    } finally {
-      if (!controller.signal.aborted) {
-        setLoading(false);
-      }
-    }
-  };
-
-  useEffect(() => {
-    fetchCollections();
-  }, [currentPage, filters]);
-
-  useEffect(() => {
-    const fetchSpecializations = async () => {
-      try {
-        const { data } = await getSpecializations();
-
-        setSpecializations(data || []);
-      } catch (error) {
-        console.error("Ошибка загрузки специализаций:", error);
-      }
-    };
-
-    fetchSpecializations();
-  }, []);
-
   return (
     <main>
       <div className="container">
@@ -152,21 +101,23 @@ export default function CollectionsLayout() {
                 alt="Фильтр"
               />
             </div>
-            {loading && <Spinner />}
-            {!loading && error && (
+            {isFetching && <Spinner />}
+            {!isFetching && isError && (
               <div className="collections-error">
-                <p className="collections-error__text">{error}</p>
+                <p className="collections-error__text">
+                  Не удалось загрузить коллекции
+                </p>
                 <button
                   className="collections-error__btn"
-                  onClick={() => fetchCollections()}
+                  onClick={() => refetch()}
                 >
                   Повторить попытку
                 </button>
               </div>
             )}
-            {!loading && !error && (
+            {!isFetching && !isError && (
               <>
-                <CollectionsList collections={collections} />
+                <CollectionsList collections={collections ?? []} />
 
                 {totalPages > 1 && (
                   <CollectionPagination
@@ -182,7 +133,7 @@ export default function CollectionsLayout() {
           <Sidebar
             isOpen={openFilter}
             onClose={() => setOpenFilter(false)}
-            specializations={specializations}
+            specializations={specializations ?? []}
             filters={filters}
             onUpdateFilter={updateFilter}
           />

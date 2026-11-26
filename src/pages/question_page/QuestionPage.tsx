@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { getQuestion } from "../../api/requests";
 import "../../components/collections_layout/collections_layout.css";
 import questionImg from "../../assets/question_img.svg";
 import "./question_page.css";
@@ -12,6 +11,7 @@ import showFilter from "../../assets/show_filter.svg";
 import type { Question } from "../../types/collections.types";
 import QuestionAnswer from "../../components/question_answer/QuestionAnswer";
 import QuestionSidebar from "../../components/question_sidebar/QuestionSidebar";
+import { useGetQuestionQuery } from "../../store/questionsApi";
 
 export default function QuestionPage() {
   const { questionId } = useParams<{ questionId: string }>();
@@ -26,31 +26,9 @@ export default function QuestionPage() {
 
   const currentId = Number(questionId);
 
-  const [loading, setLoading] = useState(true);
-
-  const [question, setQuestion] = useState<Question | null>(null);
-
   const [isOpen, setIsOpen] = useState(false);
 
-  useEffect(() => {
-    const fetchQuestion = async () => {
-      setLoading(true);
-      try {
-        const data = await getQuestion(currentId);
-
-        console.log(data);
-
-        setQuestion(data || []);
-      } catch (error) {
-        console.error("Ошибка при загрузке вопроса:", error);
-        setQuestion(null);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchQuestion();
-  }, [currentId]);
+  const { data: question, isLoading } = useGetQuestionQuery(currentId);
 
   const currentIndex = questions.findIndex(
     (ques) => Number(ques.id) === currentId,
@@ -85,7 +63,7 @@ export default function QuestionPage() {
     }
   };
 
-  if (loading) {
+  if (isLoading) {
     return <Spinner />;
   }
 

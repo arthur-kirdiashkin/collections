@@ -60,11 +60,16 @@ export interface CollectionsParams {
   page: number;
   limit: number;
   filters: CollectionFilters;
-  signal?: AbortSignal;
 }
 
 export interface QuestionsParams {
   page: number;
   collection: number;
-  signal?: AbortSignal;
+}
+
+export interface PaginationResponse<T> {
+  data: T[];
+  total: number;
+  page: number;
+  limit: number;
 }
