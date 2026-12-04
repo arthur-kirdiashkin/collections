@@ -1,0 +1,23 @@
+.quiz-question-item {
+  display: flex;
+  gap: 20px;
+  cursor: pointer;
+}
+.quiz-question-item__img {
+  width: 154px;
+  height: 154px;
+  border-radius: 8px;
+}
+.quiz-question-item__left {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.quiz-question-item__title {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 120%;
+  max-height: 44px;
+  overflow: hidden;
+  color: #303030;
+}

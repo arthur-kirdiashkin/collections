@@ -1,0 +1,50 @@
+.tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.quiz-tooltip {
+  position: absolute;
+  z-index: 100;
+  top: calc(100% - 4px);
+  left: 32px;
+  width: 308px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #b58aff;
+  border-radius: 12px;
+  color: #777777;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: normal;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+.quiz-tooltip::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 16px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 7px solid #b58aff;
+}
+
+.quiz-tooltip::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 17px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 6px solid #ffffff;
+}
+
+@media (max-width: 480px) {
+  .quiz-tooltip {
+    left: 16px;
+    max-width: 194px;
+  }
+}

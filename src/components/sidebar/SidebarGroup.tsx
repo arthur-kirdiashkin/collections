@@ -1,9 +1,10 @@
 import { useState } from "react";
 import "./sidebar-group.css";
 import SidebarChip from "./SidebarChip";
+import { AuthTooltip } from "../auth_tooltip/AuthTooltip";
 
 interface SidebarItem {
-  id: number;
+  id: number | string;
   title: string;
   imageSrc?: string | null;
 }
@@ -11,9 +12,10 @@ interface SidebarItem {
 interface SidebarGroupProps {
   title: string;
   items?: SidebarItem[];
-  selected?: number[] | number | boolean | null;
+  selected?: (number | string)[] | number | string | boolean | null;
   onSelected: (value: any) => void;
   limit?: number;
+  disabled?: boolean;
 }
 
 export default function SidebarGroup({
@@ -22,6 +24,7 @@ export default function SidebarGroup({
   selected,
   onSelected,
   limit = 6,
+  disabled,
 }: SidebarGroupProps) {
   const [show, setShow] = useState(false);
 
@@ -39,14 +42,24 @@ export default function SidebarGroup({
     <div className="sidebar-group">
       <h3 className="sidebar-group__title">{title}</h3>
       <div className="sidebar-group__content">
-        {displayedItems.map((item) => (
-          <SidebarChip
-            isActive={isItemActive(item.id)}
-            onClick={() => isItemSelected(item.id)}
-            key={item.id}
-            value={item.title}
-          />
-        ))}
+        {displayedItems.map((item) => {
+          const chip = (
+            <SidebarChip
+              key={item.id}
+              isActive={isItemActive(item.id)}
+              onClick={() => isItemSelected(item.id)}
+              value={item.title}
+              imageSrc={item.imageSrc}
+              disabled={disabled}
+            />
+          );
+
+          return disabled ? (
+            <AuthTooltip key={item.id}>{chip}</AuthTooltip>
+          ) : (
+            chip
+          );
+        })}
       </div>
       {items.length > limit ? (
         <p

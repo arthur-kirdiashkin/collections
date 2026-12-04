@@ -4,6 +4,7 @@ import "./header.css";
 import menu from "../../assets/menu.png";
 import NavDropdown from "./NavDropdown";
 import { PREPARATION_LINKS } from "../../constants/constants";
+import { Link } from "react-router-dom";
 
 export default function Header() {
   return (
@@ -28,7 +29,7 @@ export default function Header() {
           <ul className="header__list">
             {PREPARATION_LINKS.map(({ label, href }) => (
               <li key={label}>
-                <a href={href}>{label}</a>
+                <Link to={href}>{label}</Link>
               </li>
             ))}
           </ul>

@@ -20,7 +20,16 @@
 .selected {
   border: 1px solid #6a0bff;
 }
-.sidebar-chip:hover {
+
+.sidebar-chip:not(.disabled):hover {
   background-color: #6a0bff;
   color: #ffffff;
+}
+
+.sidebar-image {
+  width: 30px;
+  height: 30px;
+}
+.sidebar-chip.disabled {
+  color: #bababa;
 }

@@ -5,9 +5,11 @@ import {
   useSelector,
   type TypedUseSelectorHook,
 } from "react-redux";
+import { quizSlice } from "./quizSlice";
 
 const reducers = combineReducers({
   [baseApi.reducerPath]: baseApi.reducer,
+  quiz: quizSlice.reducer,
 });
 
 export const store = configureStore({
@@ -15,6 +17,14 @@ export const store = configureStore({
   middleware: (getDefaultMiddleware) => {
     return getDefaultMiddleware().concat(baseApi.middleware);
   },
+});
+
+store.subscribe(() => {
+  try {
+    localStorage.setItem("quiz", JSON.stringify(store.getState().quiz));
+  } catch (error) {
+    console.error("Failed to save quiz state:", error);
+  }
 });
 
 export type RootState = ReturnType<typeof store.getState>;

@@ -28,6 +28,9 @@ export interface Specialization {
   description: string;
   imageSrc: string | null;
 }
+
+export type AnswerStatus = "UNKNOWN" | "KNOWN";
+
 export interface Question {
   id: number;
   title: string;
@@ -38,15 +41,16 @@ export interface Question {
   imageSrc: string;
   rate: number;
   complexity: number;
-  questionSkills: QuestionSkills[];
+  questionSkills: QuestionSkill[];
   createdBy?: Author;
+  userAnswer?: AnswerStatus;
 }
 
-export interface QuestionSkills {
+export interface QuestionSkill {
   id: number;
   title: string;
   description: string;
-  imageSrc: string;
+  imageSrc?: string;
 }
 
 export interface CollectionFilters {

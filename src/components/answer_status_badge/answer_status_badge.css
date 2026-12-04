@@ -1,0 +1,48 @@
+.answer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  color: #474747;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 120%;
+}
+
+.answer-status--inline {
+  padding: 0;
+  background-color: transparent;
+}
+
+.answer-status--badge {
+  padding: 8px 16px;
+  border-radius: 12px;
+  background-color: #f8f8f8;
+}
+
+.answer-status--interactive {
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.answer-status--badge.answer-status--interactive:hover {
+  background-color: #ece6ff;
+}
+
+.answer-status--selected {
+  color: #6a0bff;
+}
+
+.answer-status__icon {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(0%) saturate(0%)
+    hue-rotate(180deg) brightness(95%) contrast(90%);
+  transition: filter 0.2s ease;
+}
+
+.answer-status--selected .answer-status__icon {
+  filter: brightness(0) saturate(100%) invert(14%) sepia(97%) saturate(6541%)
+    hue-rotate(266deg) brightness(95%) contrast(116%);
+}

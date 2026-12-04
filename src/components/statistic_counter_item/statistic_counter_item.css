@@ -1,0 +1,21 @@
+.statistic-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+}
+.statistic-item__label {
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 11px;
+  line-height: 100%;
+  color: #8c8c8c;
+  flex-wrap: nowrap;
+}
+.statistic-item__value {
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 11px;
+  line-height: 100%;
+  color: #303030;
+}

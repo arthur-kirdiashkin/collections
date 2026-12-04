@@ -1,0 +1,24 @@
+.quiz-result__skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+.quiz-result__skill-top {
+  display: flex;
+  justify-content: space-between;
+}
+.quiz-result__skill-name,
+.quiz-result__skill-count {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 150%;
+  color: #303030;
+}
+.quiz-result__progress-track {
+  position: relative;
+  width: 100%;
+  background-color: #e1ceff;
+  height: 12px;
+  border-radius: 5px;
+}

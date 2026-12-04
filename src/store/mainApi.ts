@@ -2,6 +2,7 @@ import type {
   PaginationResponse,
   Specialization,
 } from "../types/collections.types";
+import type { Skill } from "../types/skills.types";
 import { baseApi } from "./baseApi";
 
 export const mainApi = baseApi.injectEndpoints({
@@ -35,7 +36,18 @@ export const mainApi = baseApi.injectEndpoints({
         return { data: fullData.data || [] };
       },
     }),
+    getSkills: builder.query<Skill[], number>({
+      query: (id) => ({
+        url: "/skills",
+        params: {
+          specializations: [id],
+          limit: 100,
+        },
+      }),
+      transformResponse: (response: PaginationResponse<Skill>) =>
+        response.data || [],
+    }),
   }),
 });
 
-export const { useGetSpecializationsQuery } = mainApi;
+export const { useGetSpecializationsQuery, useGetSkillsQuery } = mainApi;
