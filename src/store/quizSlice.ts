@@ -1,5 +1,10 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import {
+  createSelector,
+  createSlice,
+  type PayloadAction,
+} from "@reduxjs/toolkit";
 import type { AnswerStatus, Question } from "../types/collections.types";
+import type { RootState } from "./store";
 
 interface QuizState {
   specializationId: number;
@@ -29,6 +34,13 @@ const loadState = (): QuizState => {
     return initialQuizState;
   }
 };
+
+const selectAllQuestions = (state: RootState) => state.quiz.questions;
+
+export const selectAnsweredQuestions = createSelector(
+  [selectAllQuestions],
+  (questions) => questions.filter((q) => q.userAnswer),
+);
 
 export const quizSlice = createSlice({
   name: "quiz",

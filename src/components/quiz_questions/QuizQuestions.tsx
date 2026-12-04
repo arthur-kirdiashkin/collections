@@ -1,11 +1,10 @@
 import { useAppSelector } from "../../store/store";
 import QuizQuestionItem from "../quiz_question_item/QuizQuestionItem";
 import "./quiz_questions.css";
+import { selectAnsweredQuestions } from "../../store/quizSlice";
 
 export default function QuizQuestions() {
-  const questions = useAppSelector((state) =>
-    state.quiz.questions.filter((e) => e.userAnswer),
-  );
+  const questions = useAppSelector(selectAnsweredQuestions);
 
   return (
     <div className="quiz-questions">
@@ -14,7 +13,7 @@ export default function QuizQuestions() {
       </h2>
       <div className="quiz-questions__list">
         {questions.map((question) => (
-          <QuizQuestionItem question={question} />
+          <QuizQuestionItem key={question.id} question={question} />
         ))}
       </div>
     </div>
